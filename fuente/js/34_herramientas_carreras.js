@@ -379,7 +379,7 @@ addTool({
   k: 'ganancia de peso embarazo gestacional imc pregestacional iom incremento',
   render(b) {
     b.innerHTML = '<div class="row2">' + fIn('ta', 'Talla', 'cm', { p: 'talla' }) + fIn('pp', 'Peso pregestacional', 'kg') + '</div><div class="row2">' + fIn('pa', 'Peso actual', 'kg') + fIn('sg', 'Semanas de gestación', 'sem') + '</div><div id="out"></div>' +
-      '<div class="note">Recomendaciones del Institute of Medicine (2009) para embarazo único: bajo peso 12,5–18 kg; normal 11,5–16; sobrepeso 7–11,5; obesidad 5–9. En el primer trimestre se esperan 0,5–2 kg y después un ritmo semanal según el IMC. En Chile la evaluación nutricional de la gestante usa la gráfica de Atalah por semana.</div>';
+      '<div class="note">Recomendaciones del Institute of Medicine (2009) para embarazo único: bajo peso 12,5–18 kg; normal 11,5–16; sobrepeso 7–11,5; obesidad 5–9. En el 1.er trimestre se esperan 0,5–2 kg y después el ritmo semanal según IMC. En Chile, la evaluación nutricional oficial de la gestante en control prenatal y PNAC usa la gráfica/curva de Atalah (Atalah y cols., 1997; norma técnica MINSAL).</div>';
     bindLive(b, () => {
       const t = gv('ta') / 100, pp = gv('pp'), pa = gv('pa'), s = gv('sg');
       if (!pos(t, pp)) return out(EMPTY());
@@ -564,8 +564,8 @@ addTool({
       G('Movilidad', [['1 · Completamente inmóvil', 1], ['2 · Muy limitada', 2], ['3 · Levemente limitada', 3], ['4 · Sin limitaciones', 4]]),
       G('Nutrición', [['1 · Muy pobre', 1], ['2 · Probablemente inadecuada', 2], ['3 · Adecuada', 3], ['4 · Excelente', 4]]),
       G('Fricción y cizallamiento', [['1 · Es un problema', 1], ['2 · Problema potencial', 2], ['3 · Sin problema aparente', 3]])],
-    res: (s) => ({ unit: '/ 23', pill: s <= 9 ? ['bad', 'Riesgo muy alto'] : s <= 12 ? ['bad', 'Riesgo alto'] : s <= 14 ? ['warn', 'Riesgo moderado'] : s <= 18 ? ['warn', 'Riesgo bajo'] : ['ok', 'Sin riesgo'], sub: s <= 18 ? 'Cambios de posición programados, superficie de apoyo, manejo de la humedad y soporte nutricional según el nivel de riesgo.' : '' }),
-    note: 'Bergstrom y cols., 1987. Reevalúa al ingreso, ante cambios clínicos y periódicamente según el protocolo del servicio.',
+    res: (s) => ({ unit: '/ 23', pill: s <= 9 ? ['bad', 'Riesgo muy alto'] : s <= 12 ? ['bad', 'Riesgo alto'] : s <= 14 ? ['warn', 'Riesgo moderado'] : s <= 18 ? ['warn', 'Riesgo bajo'] : ['ok', 'Sin riesgo'], sub: s <= 18 ? 'Cambios posturales programados según riesgo y superficie de apoyo (SEMP no sustituye los cambios posturales), manejo de la humedad y soporte nutricional.' : '' }),
+    note: 'Bergstrom y cols., 1987. MINSAL, Norma Técnica N° 234 (Decreto Exento N° 73 de 2023, vigente desde marzo de 2024; reemplazó a la Norma N° 6 de la Res. Ex. N° 1031/2012): exige valoración al ingreso (Braden en adultos; Braden Q / NSRAS en pediatría/neonatología) y reevaluación periódica o ante cambios clínicos. Registrada en el Programa de Vigilancia de Eventos Adversos del Hospital Regional de Talca (PRVIC .HRT.UCSP E1).',
   }),
 });
 
@@ -579,7 +579,7 @@ addTool({
       { t: 'Alteraciones visuales', p: 1 }, { t: 'Alteraciones auditivas', p: 1 }, { t: 'Alteración de las extremidades (ictus, neuropatía, amputación…)', p: 1 },
       G('Estado mental', [['Orientado', 0], ['Confuso', 1]], 0), G('Deambulación', [['Normal', 0], ['Segura con ayuda', 1], ['Insegura con o sin ayuda', 1], ['Imposible', 1]], 0)],
     res: (s) => ({ unit: '/ 11', pill: s >= 3 ? ['bad', 'Riesgo alto de caídas'] : ['ok', 'Riesgo bajo'], sub: s >= 3 ? 'Medidas preventivas: barandas según protocolo, timbre al alcance, calzado adecuado, acompañamiento y revisión de fármacos.' : '' }),
-    note: 'Downton, 1993. Puntúa 1 por cada medicamento, déficit sensorial o alteración presente.',
+    note: 'Downton, 1993. Puntúa 1 por cada medicamento, déficit sensorial o alteración presente. En Chile se enmarca en la Res. Ex. N° 1031/2012 del MINSAL (Norma N° 7 sobre Reporte de Caídas, ámbito GCL 2.2) y está incorporada en el formulario institucional del Hospital Regional de Talca (PRVIC .HRT.UCSP E1).',
   }),
 });
 
@@ -699,7 +699,7 @@ addTool({
       ['No proliferativa grave', 'Regla 4-2-1: &gt;20 hemorragias en cada uno de 4 cuadrantes, arrosariamiento venoso en ≥2 cuadrantes o IRMA en ≥1 cuadrante', 'Derivación preferente'],
       ['Proliferativa', 'Neovasos o hemorragia vítrea o prerretiniana', 'Derivación urgente (panfotocoagulación o antiangiogénicos)'],
     ]) + boxH('Edema macular diabético', ['Engrosamiento o exudados en el polo posterior; se confirma con OCT.', 'Con compromiso central: derivación preferente para antiangiogénicos.', 'Puede aparecer en cualquier nivel de retinopatía.']) +
-      '<div class="note">Clasificación de Wilkinson y cols., 2003 (AAO). Los plazos de control dependen del programa local de tamizaje y del control metabólico.</div>';
+      '<div class="note">Clasificación de Wilkinson y cols., 2003 (AAO). En Chile (Guía Clínica GES Retinopatía Diabética, MINSAL): tamizaje anual con fondo de ojo (en DM2 desde el diagnóstico; en DM1 desde el 5.º año; en embarazo antes o en el 1.er trimestre), derivación a oftalmología ante sospecha (confirmación ≤90 días) y fotocoagulación láser o vitrectomía según plazos GES.</div>';
   },
 });
 
@@ -797,8 +797,8 @@ addTool({
       ['14 G', sw('#f28c28') + 'Naranjo', '240–330 mL/min', 'Trauma, hemorragia masiva'], ['16 G', sw('#9aa0a6') + 'Gris', '180–220 mL/min', 'Cirugía mayor, reanimación'],
       ['18 G', sw('#2e9e4f') + 'Verde', '90–105 mL/min', 'Transfusión, cirugía, contraste'], ['20 G', sw('#e985b5') + 'Rosado', '55–65 mL/min', 'Uso general en adultos'],
       ['22 G', sw('#2f6fd0') + 'Azul', '30–36 mL/min', 'Venas frágiles, adultos mayores, pediatría'], ['24 G', sw('#f2d024') + 'Amarillo', '18–24 mL/min', 'Neonatos y lactantes'], ['26 G', sw('#7b4fb3') + 'Violeta', '≈13–15 mL/min', 'Neonatos'],
-    ]) + boxH('Buenas prácticas', ['Usa el menor calibre que cumpla el objetivo y una vena del antebrazo, evitando los pliegues.', 'Higiene de manos, antisepsia con clorhexidina alcohólica y apósito transparente.', 'Evalúa el sitio en cada turno (escala de flebitis) y retíralo si ya no se necesita.']) +
-      '<div class="note">Colores según la norma ISO 10555-5. Los flujos varían según el fabricante y la longitud del catéter.</div>';
+    ]) + boxH('Buenas prácticas (NTS HRT. IAAS E6)', ['Usa el menor calibre que cumpla el objetivo y una vena del antebrazo, evitando pliegues.', 'Limpieza de la piel con agua y jabón de clorhexidina y antiséptico a base de clorhexidina (o alcohol al 70 % según NAD. HRT. IAAS E4; en menores de 2 meses sin recomendación establecida de clorhexidina).', 'Curación con apósito transparente estéril semipermeable (recambio cada 7 días) o gasa estéril (cada 2 días; preferir gasa si hay sangrado, diaforesis o humedad), o de inmediato si está suelto, húmedo o manchado.', 'En el Hospital Regional de Talca (NTS HRT. IAAS E6): programa el cambio de vía venosa periférica y bajadas cada 96 horas o según necesidad (S.O.S.), manteniendo circuito cerrado y fecha vigente registrada en el sitio de punción.', 'Evalúa el sitio en cada turno ante signos de flebitis y retira el catéter apenas deje de ser necesario.']) +
+      '<div class="note">Colores según norma ISO 10555-5 (los flujos varían según fabricante y longitud); lineamientos clínicos de instalación y mantención según Hospital Regional de Talca, Norma de Prevención de Infecciones del Torrente Sanguíneo (NTS HRT. IAAS E6) y Norma de Uso de Antisépticos y Desinfectantes (NAD. HRT. IAAS E4).</div>';
   },
 });
 
@@ -810,7 +810,7 @@ addTool({
       ['0', 'Sitio sano', 'Sin flebitis: observar'], ['1', 'Uno: dolor leve cerca del sitio o eritema leve', 'Posible primer signo: observar'],
       ['2', 'Dos: dolor, eritema o edema', 'Flebitis inicial: retirar y reinstalar en otro sitio'], ['3', 'Dolor en el trayecto, eritema e induración', 'Flebitis media: retirar y considerar tratamiento'],
       ['4', 'Lo anterior más cordón venoso palpable', 'Flebitis avanzada o inicio de tromboflebitis: retirar y tratar'], ['5', 'Lo anterior más fiebre', 'Tromboflebitis avanzada: retirar, tratar y avisar al médico'],
-    ]) + '<div class="note">Escala VIP (Visual Infusion Phlebitis) de Jackson, 1998. Regístrala al menos una vez por turno.</div>';
+    ]) + '<div class="note">Escala VIP (Visual Infusion Phlebitis) de Jackson, 1998. En el Hospital Regional de Talca (NTS HRT. IAAS E6), la flebitis se define y vigila por sensibilidad local, dolor, eritema, calor local, induración y cordón venoso palpable; evalúa en cada turno para retirar oportunamente.</div>';
   },
 });
 
@@ -818,9 +818,9 @@ addTool({
   id: 'correctos', cat: 'ref', sec: RF_EN, ico: 'escudo', car: ['enfermeria', 'obste', 'medicina'], n: 'Administración segura de medicamentos', d: 'Los «correctos» y los fármacos de alto riesgo',
   k: 'correctos administracion de medicamentos seguridad paciente alto riesgo doble chequeo',
   render(b) {
-    b.innerHTML = boxH('Verifica antes de administrar', ['Paciente correcto: dos identificadores (nombre y RUT o fecha de nacimiento), nunca el número de cama.', 'Medicamento correcto y vigente: revisa nombre, presentación y fecha de vencimiento.', 'Dosis correcta: recalcula las dosis por peso.', 'Vía correcta y velocidad correcta.', 'Hora y frecuencia correctas.', 'Alergias preguntadas y registradas.', 'Educación al paciente y respeto de su derecho a rechazar.', 'Registro inmediato de lo administrado, con hora y firma.']) +
+    b.innerHTML = boxH('Verifica antes de administrar (HRT / MINSAL)', ['Paciente correcto (NIP.HRT.SDGC E2): verifica el Brazalete de Identificación (BI) obligatorio con nombre, apellidos y RUN/RUT (en recién nacidos: nombre y RUT de la madre, peso, talla, fecha y hora de nacimiento; en cirugía se agrega grupo sanguíneo, peso y talla). No administrar ningún medicamento ni componente sanguíneo sin brazalete.', 'Medicamento correcto y vigente: revisa nombre, presentación, fecha de vencimiento y sistema de dosis diaria de Farmacia.', 'Dosis correcta: recalcula dosis por peso cuando corresponda.', 'Vía correcta y velocidad correcta de administración.', 'Hora y frecuencia correctas (los 5 correctos de la técnica IV en NTS HRT. IAAS E6: paciente, hora, medicamento, dosis y vía).', 'Alergias preguntadas y registradas; educación al paciente y respeto de su derecho a rechazar.', 'Registro inmediato con hora y profesional; los errores de medicación, errores de dispensación (evento centinela) y RAM se notifican según PRVIC .HRT.UCSP E1.']) +
       boxH('Alto riesgo: doble chequeo independiente', ['Insulinas', 'Heparina y anticoagulantes', 'Potasio y electrolitos concentrados', 'Opioides y sedantes', 'Quimioterapia', 'Fármacos vasoactivos']) +
-      '<div class="note">El número de «correctos» varía según la institución (5 a 10). Sigue el protocolo de tu centro.</div>';
+      '<div class="note">MINSAL, Resolución Exenta N° 1031/2012 (ámbito GCL 2.2); Hospital Regional de Talca: Norma de Identificación de Pacientes Hospitalizados (NIP.HRT.SDGC E2), Norma de Prevención de Infecciones del Torrente Sanguíneo (NTS HRT. IAAS E6, 5 correctos) y Programa de Vigilancia de Eventos Adversos (PRVIC .HRT.UCSP E1).</div>';
   },
 });
 
@@ -830,7 +830,7 @@ addTool({
   render(b) {
     b.innerHTML = tbl(['Semanas', 'Fondo uterino'], [['12', 'Sobre la sínfisis del pubis'], ['16', 'Entre el pubis y el ombligo'], ['20', 'A nivel del ombligo'], ['24–36', 'Altura en cm ≈ semanas (± 2 cm)'], ['36', 'Cerca del apéndice xifoides'], ['38–40', 'Desciende por el encajamiento']]) +
       boxH('Maniobras de Leopold', ['1.ª: palpar el fondo uterino para identificar qué polo fetal lo ocupa (nalgas o cabeza).', '2.ª: palpar los flancos para ubicar el dorso fetal (posición).', '3.ª (Pawlik): tomar el polo que está sobre la pelvis (presentación) y ver si está móvil.', '4.ª: hacia la pelvis, con la paciente de espaldas, para estimar el encajamiento.']) +
-      '<div class="note">Regla de McDonald, con cinta métrica desde el borde superior de la sínfisis. Una diferencia &gt;2–3 cm con la edad gestacional obliga a revisar la fecha y a hacer una ecografía (restricción de crecimiento, macrosomía, alteración del líquido amniótico).</div>';
+      '<div class="note">Regla de McDonald, con cinta métrica desde el borde superior de la sínfisis, concordante con la Guía Perinatal MINSAL (2015). Una diferencia &gt;2–3 cm con la edad gestacional obliga a revisar la edad gestacional y realizar estudio ecográfico (restricción de crecimiento, macrosomía, alteración del líquido amniótico).</div>';
   },
 });
 

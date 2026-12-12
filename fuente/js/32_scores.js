@@ -39,14 +39,15 @@ const NIH = [
   ['11. Extinción / inatención', ['Normal', 'En una modalidad', 'En más de una modalidad']],
 ];
 addTool({
-  id: 'nihss', cat: 'scores', sec: SC_N, ic: '', n: 'NIHSS (ictus)', d: 'Gravedad del ictus en el código ictus', k: 'ictus acv stroke nihss trombolisis codigo ictus',
+  id: 'nihss', cat: 'scores', sec: SC_N, ic: '', n: 'NIHSS (ACV / ictus)', d: 'Gravedad del ACV isquémico en código ACV / ictus', k: 'ictus acv stroke nihss trombolisis codigo ictus ges',
   render: scoreTool({
     lbl: 'NIHSS',
     q: NIH.map(([g, o]) => G(g, o.map((t, i) => [t, i]), 0)),
     res(s) {
-      const p = s === 0 ? ['ok', 'Sin déficit medible'] : s <= 4 ? ['ok', 'Ictus menor (1–4)'] : s <= 15 ? ['warn', 'Moderado (5–15)'] : s <= 20 ? ['bad', 'Moderado-grave (16–20)'] : ['bad', 'Grave (21–42)'];
+      const p = s === 0 ? ['ok', 'Sin déficit medible'] : s <= 4 ? ['ok', 'ACV / ictus menor (1–4)'] : s <= 15 ? ['warn', 'Moderado (5–15)'] : s <= 20 ? ['bad', 'Moderado-grave (16–20)'] : ['bad', 'Grave (21–42)'];
       return { unit: '/ 42', pill: p, sub: 'Puntúa lo que el paciente HACE, no lo que crees que podría hacer. Un NIHSS bajo con déficit discapacitante (afasia, hemianopsia) también puede ser candidato a reperfusión.' };
     },
+    note: 'En Chile, el ACV isquémico en personas ≥15 años es patología GES (MINSAL): la evaluación urgente con neuroimagen y NIHSS guía la trombólisis IV (<4,5 h).',
   }),
 });
 
@@ -86,7 +87,7 @@ addTool({
   render: scoreTool({
     q: [{ t: 'Confusión (nueva desorientación)', p: 1 }, { t: 'Urea >42 mg/dL (BUN >19 mg/dL; >7 mmol/L)', p: 1 }, { t: 'Frecuencia respiratoria ≥30 rpm', p: 1 }, { t: 'PAS <90 o PAD ≤60 mmHg', p: 1 }, { t: 'Edad ≥65 años', p: 1 }],
     res: (s) => ({ unit: '/ 5', pill: s <= 1 ? ['ok', 'Bajo riesgo (mortalidad <3%)'] : s === 2 ? ['warn', 'Intermedio (~9%)'] : ['bad', 'Alto riesgo (≥15%)'], sub: s <= 1 ? 'Considerar tratamiento ambulatorio si no hay otros factores (SatO2, comorbilidad, situación social).' : s === 2 ? 'Considerar ingreso hospitalario o estancia corta supervisada.' : 'Ingreso hospitalario; con 4–5 valorar UCI.' }),
-    note: 'Sin analítica puede usarse CRB-65 (sin la urea). Para decidir UCI son más útiles los criterios ATS/IDSA.',
+    note: 'Sin analítica puede usarse CRB-65 (sin la urea). Para decidir UCI son más útiles los criterios ATS/IDSA. En Chile (Guía Clínica GES NAC ≥65 años, MINSAL): confirmación clínico-radiológica ≤48 h e inicio inmediato de tratamiento.',
   }),
 });
 

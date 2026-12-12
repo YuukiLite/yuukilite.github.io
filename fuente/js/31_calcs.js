@@ -353,7 +353,7 @@ const DRUGS = [
   ['fent', 'Fentanilo', 'mcg/kg/h', 1, 100, '0,5–2 mcg/kg/h (cantidad en mg)'],
   ['prop', 'Propofol 1%', 'mcg/kg/min', 1000, 100, '5–50 mcg/kg/min (puro: 10 mg/mL)'],
   ['insu', 'Insulina regular', 'U/kg/h', 100, 100, '0,1 U/kg/h en cetoacidosis'],
-  ['hep', 'Heparina no fraccionada', 'U/kg/h', 25000, 250, '18 U/kg/h tras bolo de 80 U/kg (ajustar por TTPa)'],
+  ['hep', 'Heparina no fraccionada', 'U/kg/h', 25000, 250, '18 U/kg/h tras bolo de 80 U/kg (ajustar por TTPK/TTPA)'],
   ['amio', 'Amiodarona', 'mg/min', 900, 500, '1 mg/min 6 h, luego 0,5 mg/min 18 h'],
 ];
 const DUNITS = ['mcg/kg/min', 'mcg/kg/h', 'mcg/min', 'mg/kg/h', 'mg/h', 'mg/min', 'U/kg/h', 'U/h'];
